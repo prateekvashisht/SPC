@@ -1,36 +1,66 @@
-//Write a C program to evaluate the following equations: (i) V = u + at, (ii) S = ut + ½at², (iii) T = 2a + √b + 9c, and (iv) H = √(b² + p²).
-
+//Write a C program to calculate student grades based on marks using if-else and else-if ladder, and display grade remarks using a switch-case statement.
 #include <stdio.h>
-#include <math.h>
 
 int main()
 {
-    float u, a, t, b, c, p;
-    float V, S, T, H;
+    int marks;
+    char grade;
 
-    // Taking input from user
-    printf("Enter u, a and t: ");
-    scanf("%f %f %f", &u, &a, &t);
+    printf("Enter student marks: ");
+    scanf("%d", &marks);
 
-    printf("Enter b, c and p: ");
-    scanf("%f %f %f", &b, &c, &p);
+    // Calculate grade using if-else ladder
+    if (marks >= 90 && marks <= 100)
+    {
+        grade = 'A';
+    }
+    else if (marks >= 80)
+    {
+        grade = 'B';
+    }
+    else if (marks >= 70)
+    {
+        grade = 'C';
+    }
+    else if (marks >= 60)
+    {
+        grade = 'D';
+    }
+    else if (marks >= 0 && marks < 60)
+    {
+        grade = 'F';
+    }
+    else
+    {
+        printf("Invalid marks!");
+        return 0;
+    }
 
-    // Evaluating equations
-    V = u + a * t;
+    printf("Grade: %c\n", grade);
 
-    S = u * t + 0.5 * a * t * t;
+    // Display remarks using switch-case
+    switch (grade)
+    {
+        case 'A':
+            printf("Remarks: Excellent");
+            break;
 
-    T = 2 * a + sqrt(b) + 9 * c;
+        case 'B':
+            printf("Remarks: Very Good");
+            break;
 
-    H = sqrt(b * b + p * p);
+        case 'C':
+            printf("Remarks: Good");
+            break;
 
-    // Displaying results
-    printf("\n----- Results -----\n");
+        case 'D':
+            printf("Remarks: Needs Improvement");
+            break;
 
-    printf("V = %.2f\n", V);
-    printf("S = %.2f\n", S);
-    printf("T = %.2f\n", T);
-    printf("H = %.2f\n", H);
+        case 'F':
+            printf("Remarks: Fail");
+            break;
+    }
 
     return 0;
 }
